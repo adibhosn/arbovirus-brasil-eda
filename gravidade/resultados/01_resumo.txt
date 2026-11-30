@@ -1,0 +1,185 @@
+Notificações válidas: 6,723,358 | casos confirmados de Dengue: 4,302,834
+Dengue com internação conhecida: 2,605,102 (96,728 internações)
+Dengue com evolução conhecida: 3,998,864 (565 óbitos por dengue)
+
+=== 1. SEXO ===
+Casos por sexo: {'Feminino': 2400653, 'Masculino': 1895427, 'Ignorado': 6754} | %: {'Feminino': 55.79, 'Masculino': 44.05, 'Ignorado': 0.16}
+
+internação por sexo (%, IC 95%):
+           eventos        n   taxa  ic_inf  ic_sup
+sexo                                              
+Feminino     53021  1443430  3.673   3.643   3.704
+Masculino    43641  1159000  3.765   3.731   3.800
+qui-quadrado = 15.2, gl = 1, p = 9.5e-05
+
+óbito por sexo (%, IC 95%):
+           eventos        n   taxa  ic_inf  ic_sup
+sexo                                              
+Feminino       281  2230170  0.013   0.011   0.014
+Masculino      284  1762845  0.016   0.014   0.018
+qui-quadrado = 8.3, gl = 1, p = 0.0039
+
+Internação por sexo e faixa etária (%):
+                 eventos       n    taxa  ic_inf  ic_sup        p_qui2
+faixa sexo                                                            
+<2    Feminino      1634   23614   6.920   6.603   7.250  2.779519e-01
+      Masculino     1747   24340   7.177   6.860   7.509  2.779519e-01
+2-9   Feminino      4197   80296   5.227   5.075   5.383  9.474672e-02
+      Masculino     4584   84687   5.413   5.262   5.567  9.474672e-02
+10-19 Feminino      7888  236883   3.330   3.258   3.403  9.434870e-07
+      Masculino     8066  224413   3.594   3.518   3.672  9.434870e-07
+20-39 Feminino     17738  580147   3.058   3.014   3.102  2.653882e-16
+      Masculino    13188  473270   2.787   2.740   2.834  2.653882e-16
+40-59 Feminino     13261  382255   3.469   3.412   3.528  1.424897e-05
+      Masculino     9351  254450   3.675   3.603   3.749  1.424897e-05
+60-79 Feminino      6910  127380   5.425   5.302   5.550  1.808606e-15
+      Masculino     5498   88146   6.237   6.080   6.399  1.808606e-15
+80+   Feminino      1393   12855  10.836  10.311  11.385  1.798081e-04
+      Masculino     1207    9691  12.455  11.812  13.127  1.798081e-04
+
+Letalidade por sexo e faixa etária (%):
+                 eventos       n   taxa  ic_inf  ic_sup
+faixa sexo                                             
+<2    Feminino         8   37524  0.021   0.011   0.042
+      Masculino        3   37653  0.008   0.003   0.023
+2-9   Feminino        10  122951  0.008   0.004   0.015
+      Masculino       12  128953  0.009   0.005   0.016
+10-19 Feminino        16  365326  0.004   0.003   0.007
+      Masculino       25  343538  0.007   0.005   0.011
+20-39 Feminino        48  895985  0.005   0.004   0.007
+      Masculino       40  718815  0.006   0.004   0.008
+40-59 Feminino        83  590879  0.014   0.011   0.017
+      Masculino       57  385769  0.015   0.011   0.019
+60-79 Feminino        74  197486  0.037   0.030   0.047
+      Masculino       96  133400  0.072   0.059   0.088
+80+   Feminino        42   20018  0.210   0.155   0.283
+      Masculino       51   14712  0.347   0.264   0.455
+
+Gestantes vs não gestantes (mulheres de 10 a 49 anos, gestação informada):
+internação:
+          eventos       n   taxa  ic_inf  ic_sup
+gestacao                                        
+Não         19549  595019  3.285   3.240   3.331
+Sim          1199   17747  6.756   6.396   7.135
+qui-quadrado = 633.5, p = 8.8e-140
+óbito:
+          eventos       n   taxa  ic_inf  ic_sup
+gestacao                                        
+Não            69  849784  0.008   0.006   0.010
+Sim             4   26612  0.015   0.006   0.039
+qui-quadrado = 0.8, p = 0.38
+Gestação 'ignorado' entre mulheres 10–49: 21.9%
+
+=== 2a. RAÇA/COR: distribuição e registro ===
+          todas_notif_%  dengue_%
+raca                             
+Branca            27.37     27.89
+Preta              3.62      3.61
+Parda             33.82     31.15
+Amarela            0.71      0.70
+Indígena           0.23      0.24
+Ignorado          34.24     36.41
+
+% raça ignorada por ano: {2013: 41.6, 2014: 39.1, 2015: 42.4, 2016: 42.6, 2017: 24.5, 2018: 26.5, 2019: 25.7, 2020: 15.8}
+
+Variância de 'raça ignorada' explicada (eta²):
+  ano: 0.042
+  UF: 0.072
+  município notificador: 0.333
+  unidade notificadora: 0.421
+% ignorado entre municípios com ≥100 notificações (n=2539): P10 0 | P25 1 | mediana 5 | P75 18 | P90 48 | com >80% ignorado: 2%
+% ignorado entre unidades com ≥100 notificações (n=7389): P10 1 | P25 3 | mediana 11 | P75 37 | P90 71 | com >80% ignorado: 7%
+
+=== 2b. RAÇA/COR: gravidade (internação) e letalidade ===
+internação por raça/cor (%):
+          eventos       n   taxa  ic_inf  ic_sup
+raca                                            
+Branca      30198  822352  3.672   3.632   3.713
+Preta        3500   96124  3.641   3.525   3.761
+Parda       42606  847371  5.028   4.982   5.075
+Amarela       861   18961  4.541   4.254   4.847
+Indígena      294    5284  5.564   4.978   6.215
+Ignorado    19269  815010  2.364   2.332   2.397
+qui-quadrado (sem 'Ignorado') = 1988.6, gl = 4, p = 0 | maior taxa: Indígena
+óbito por raça/cor (%):
+          eventos        n   taxa  ic_inf  ic_sup
+raca                                             
+Branca        190  1134923  0.017   0.015   0.019
+Preta          32   144203  0.022   0.016   0.031
+Parda         214  1260007  0.017   0.015   0.019
+Amarela         7    28013  0.025   0.012   0.052
+Indígena        2     9556  0.021   0.006   0.076
+Ignorado      120  1422162  0.008   0.007   0.010
+qui-quadrado (sem 'Ignorado') = 3.3, gl = 4, p = 0.51 | maior taxa: Amarela
+% de internação 'ignorada' por raça/cor: {'Branca': 31.5, 'Preta': 38.1, 'Parda': 36.8, 'Amarela': 37.0, 'Indígena': 48.4, 'Ignorado': 48.0}
+
+=== 2c. Regressão logística: raça/cor → desfecho, com e sem ajuste ===
+Referências: raça Branca, sexo Feminino, faixa 20-39, UF 35 (SP), ano 2019, escolaridade 'Médio completo ou mais'.
+Internação – M0 bruto:
+             OR  IC_inf  IC_sup      p    modelo    desfecho
+Preta     0.992   0.957   1.028  0.641  M0 bruto  internação
+Parda     1.389   1.368   1.410  0.000  M0 bruto  internação
+Amarela   1.248   1.165   1.338  0.000  M0 bruto  internação
+Indígena  1.549   1.377   1.744  0.000  M0 bruto  internação
+Ignorado  0.635   0.624   0.647  0.000  M0 bruto  internação
+Internação – M1 + idade e sexo:
+             OR  IC_inf  IC_sup      p             modelo    desfecho
+Preta     1.032   0.996   1.070  0.081  M1 + idade e sexo  internação
+Parda     1.426   1.405   1.448  0.000  M1 + idade e sexo  internação
+Amarela   1.271   1.186   1.363  0.000  M1 + idade e sexo  internação
+Indígena  1.570   1.395   1.768  0.000  M1 + idade e sexo  internação
+Ignorado  0.648   0.636   0.660  0.000  M1 + idade e sexo  internação
+Internação – M2 + UF e ano:
+             OR  IC_inf  IC_sup      p         modelo    desfecho
+Preta     0.821   0.792   0.852  0.000  M2 + UF e ano  internação
+Parda     0.883   0.868   0.898  0.000  M2 + UF e ano  internação
+Amarela   0.884   0.824   0.949  0.001  M2 + UF e ano  internação
+Indígena  1.037   0.919   1.170  0.554  M2 + UF e ano  internação
+Ignorado  0.489   0.479   0.499  0.000  M2 + UF e ano  internação
+Internação – M3 + escolaridade:
+             OR  IC_inf  IC_sup      p             modelo    desfecho
+Preta     0.817   0.788   0.847  0.000  M3 + escolaridade  internação
+Parda     0.889   0.874   0.904  0.000  M3 + escolaridade  internação
+Amarela   0.885   0.825   0.950  0.001  M3 + escolaridade  internação
+Indígena  1.053   0.934   1.188  0.399  M3 + escolaridade  internação
+Ignorado  0.513   0.502   0.524  0.000  M3 + escolaridade  internação
+Óbito – M0 bruto:
+             OR  IC_inf  IC_sup      p    modelo desfecho
+Preta     1.326   0.912   1.928  0.140  M0 bruto    óbito
+Parda     1.014   0.834   1.233  0.885  M0 bruto    óbito
+Amarela   1.493   0.702   3.175  0.298  M0 bruto    óbito
+Indígena  1.253   0.311   5.046  0.751  M0 bruto    óbito
+Ignorado  0.506   0.402   0.635  0.000  M0 bruto    óbito
+Óbito – M1 + idade e sexo:
+             OR  IC_inf  IC_sup      p             modelo desfecho
+Preta     1.454   0.999   2.115  0.051  M1 + idade e sexo    óbito
+Parda     1.184   0.973   1.440  0.091  M1 + idade e sexo    óbito
+Amarela   1.564   0.735   3.327  0.246  M1 + idade e sexo    óbito
+Indígena  1.445   0.359   5.827  0.604  M1 + idade e sexo    óbito
+Ignorado  0.555   0.442   0.698  0.000  M1 + idade e sexo    óbito
+Óbito – M2 + região e ano:
+             OR  IC_inf  IC_sup      p             modelo desfecho
+Preta     1.355   0.928   1.977  0.115  M2 + região e ano    óbito
+Parda     0.866   0.698   1.073  0.188  M2 + região e ano    óbito
+Amarela   1.255   0.589   2.675  0.556  M2 + região e ano    óbito
+Indígena  1.041   0.257   4.212  0.955  M2 + região e ano    óbito
+Ignorado  0.545   0.428   0.694  0.000  M2 + região e ano    óbito
+
+=== 2d. Perfil dos registros com raça/cor ignorada vs preenchida (todas as notificações) ===
+                            Ignorado  Preenchido   SMD
+idade média                    32.52       32.36  0.01
+% feminino                     55.05       55.62 -0.01
+% ficha clínica preenchida     38.65       52.32 -0.28
+% escolaridade ignorada        88.71       41.23  1.15
+% internação ignorada          51.09       39.51  0.23
+% evolução ignorada            11.02        8.38  0.09
+% confirmados Dengue           68.05       61.89  0.13
+% notificação 2013–2016        72.70       52.46  0.43
+% região N                      1.53        6.00 -0.24
+% região NE                    21.98       21.15  0.02
+% região SE                    61.56       49.72  0.24
+% região S                      1.66        8.84 -0.33
+% região CO                    13.27       14.28 -0.03
+(|SMD| > 0,1 costuma indicar diferença relevante entre os grupos)
+
+V de Cramér com raça/cor: {'Escolaridade': 0.25, 'Região': 0.2, 'Gestação': 0.18, 'Ficha clínica': 0.13, 'Ano': 0.11, 'Internação': 0.1, 'Classe final': 0.08, 'Sexo': 0.03, 'Faixa etária': 0.02}

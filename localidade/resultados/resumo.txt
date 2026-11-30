@@ -1,0 +1,94 @@
+Casos confirmados de dengue: 4,302,834 | com município de residência sem população no IBGE: 24
+
+Incidência média anual por região (por 100 mil): {'CO': 557.0, 'SE': 357.0, 'NE': 156.0, 'S': 117.0, 'N': 96.0}
+Incidência média anual por UF (por 100 mil):
+   regiao    casos  incidência_média_anual
+uf                                        
+GO     CO   447085                   826.5
+MS     CO   150661                   697.8
+AC      N    43764                   656.9
+MG     SE  1056307                   629.4
+ES     SE   192809                   608.2
+PR      S   265135                   294.2
+SP     SE  1029201                   286.1
+MT     CO    76317                   285.0
+TO      N    32881                   267.5
+AL     NE    71162                   266.4
+PE     NE   166097                   220.3
+CE     NE   131128                   182.4
+RN     NE    49220                   177.5
+PB     NE    56251                   176.3
+RJ     SE   201224                   149.6
+BA     NE   154427                   128.0
+DF     CO    28201                   119.4
+SE     NE    19076                   105.3
+PI     NE    26815                   103.8
+AP      N     6076                    95.4
+RO      N    10477                    73.9
+RR      N     3123                    71.9
+MA     NE    33462                    60.0
+AM      N    17673                    55.0
+PA      N    23092                    34.6
+SC      S     9143                    16.4
+RS      S     2027                     2.2
+
+Ano de maior incidência por UF: {'RO': 2013, 'AC': 2014, 'AM': 2013, 'RR': 2019, 'PA': 2013, 'AP': 2015, 'TO': 2019, 'MA': 2016, 'PI': 2015, 'CE': 2016, 'RN': 2016, 'PB': 2016, 'PE': 2015, 'AL': 2015, 'SE': 2015, 'BA': 2016, 'MG': 2016, 'ES': 2013, 'RJ': 2013, 'SP': 2015, 'PR': 2020, 'SC': 2020, 'RS': 2020, 'MS': 2019, 'MT': 2013, 'GO': 2019, 'DF': 2019}
+
+Municípios: 5,570 | sem nenhum caso confirmado em 8 anos: 1,071 | incidência nacional média: 260 por 100 mil/ano
+Incidência suavizada (por 100 mil/ano): P10 1 | mediana 31 | P90 547 | P99 1709
+
+Top 15 municípios ≥ 100 mil habitantes (incidência suavizada por 100 mil/ano):
+                                nome  pop_media     casos  incidência_bruta  incidência_suavizada
+mun                                                                                              
+310670                    Betim - MG   425248.0   95339.0            2802.0                2802.0
+520140     Aparecida de Goiânia - GO   542795.0  105496.0            2429.0                2429.0
+291480                  Itabuna - BA   217226.0   40878.0            2352.0                2352.0
+311940       Coronel Fabriciano - MG   109530.0   18692.0            2133.0                2133.0
+316720              Sete Lagoas - MG   234847.0   36369.0            1936.0                1936.0
+320120  Cachoeiro de Itapemirim - ES   208718.0   30588.0            1832.0                1832.0
+330220                Itaperuna - RJ   100587.0   14013.0            1741.0                1741.0
+350650                  Birigui - SP   120313.0   16315.0            1695.0                1695.0
+351110                Catanduva - SP   120362.0   15699.0            1630.0                1630.0
+320530                  Vitória - ES   358145.0   42698.0            1490.0                1490.0
+312980                  Ibirité - MG   176285.0   20387.0            1446.0                1445.0
+350950                 Campinas - SP  1178917.0  132591.0            1406.0                1406.0
+500830              Três Lagoas - MS   116510.0   13041.0            1399.0                1399.0
+310620           Belo Horizonte - MG  2505661.0  280367.0            1399.0                1399.0
+350320               Araraquara - SP   230055.0   25721.0            1398.0                1397.0
+
+Top 15 municípios 20 mil a 100 mil habitantes (incidência suavizada por 100 mil/ano):
+                               nome  pop_media    casos  incidência_bruta  incidência_suavizada
+mun                                                                                            
+120020         Cruzeiro do Sul - AC    84083.0  30236.0            4495.0                4494.0
+354075                   Potim - SP    23266.0   5385.0            2893.0                2891.0
+350210               Andradina - SP    57214.0  12063.0            2635.0                2635.0
+311910                 Corinto - MG    24170.0   5082.0            2628.0                2627.0
+520880                Goianira - GO    41270.0   8628.0            2613.0                2612.0
+411840               Paranavaí - PR    87364.0  17225.0            2465.0                2464.0
+521190                   Jataí - GO    97809.0  17874.0            2284.0                2284.0
+354800  Santo Antônio de Posse - SP    22730.0   3773.0            2075.0                2073.0
+352480                   Jales - SP    48990.0   8109.0            2069.0                2068.0
+316553                 Sarzedo - MG    30942.0   4855.0            1961.0                1960.0
+250970                Monteiro - PB    32935.0   5089.0            1931.0                1931.0
+352040                Ilhabela - SP    33226.0   4964.0            1868.0                1867.0
+410240            Bandeirantes - PR    32164.0   4801.0            1866.0                1865.0
+353550      Paraguaçu Paulista - SP    45130.0   6615.0            1832.0                1832.0
+317200  Visconde do Rio Branco - MG    41687.0   5832.0            1749.0                1748.0
+
+Concentração: 1% dos municípios (55) somam 50% dos casos; 10% somam 87%; população desses 10%: 51% do total
+
+Positividade nacional (notificações de dengue confirmadas): 67.9%
+Positividade por UF (%): {'DF': 88.9, 'PI': 81.4, 'ES': 81.2, 'GO': 78.6, 'MA': 76.6, 'AP': 76.2, 'MG': 75.2, 'AL': 74.5, 'MT': 74.5, 'PB': 72.9, 'RJ': 72.3, 'MS': 69.0, 'BA': 67.3, 'SP': 65.5, 'PR': 64.8, 'AC': 61.8, 'RN': 60.1, 'RS': 59.0, 'SC': 58.5, 'AM': 55.5, 'SE': 51.0, 'PA': 49.3, 'CE': 47.6, 'RO': 47.4, 'PE': 44.6, 'TO': 36.7, 'RR': 25.2}
+Correlação de Spearman entre positividade e incidência por UF: 0.28
+Municípios com ≥30 notificações: 3,354 | acima do limite de 99,8%: 35% | abaixo: 46% (sob variação só aleatória, seriam ~0,1% de cada lado)
+
+Mês de pico (início dos sintomas) por região: {'N': 'fev', 'NE': 'abr', 'CO': 'mar', 'SE': 'abr', 'S': 'mar'}
+% dos casos de fevereiro a maio por região: {'N': 47.0, 'NE': 59.0, 'CO': 66.0, 'SE': 83.0, 'S': 84.0}
+
+Autoctonia (todos os casos, %): {'Autóctone': 74.9, 'Ignorado': 18.7, 'Indeterminado': 4.8, 'Importado': 1.5}
+% importados entre casos com autoctonia conhecida, por UF: {'AL': 12.0, 'RJ': 9.9, 'RN': 7.4, 'PE': 4.8, 'RS': 4.5, 'RO': 4.4, 'MA': 4.3, 'PB': 3.8, 'BA': 3.2, 'PA': 2.8, 'CE': 2.8, 'PI': 2.6, 'TO': 2.4, 'DF': 2.4, 'AP': 2.2, 'RR': 2.2, 'AM': 2.1, 'MT': 1.8, 'SP': 1.7, 'GO': 1.6, 'SE': 1.5, 'MG': 1.2, 'PR': 1.1, 'SC': 1.1, 'ES': 0.9, 'MS': 0.7, 'AC': 0.6}
+Com município de infecção informado: 3,250,518 | infectados fora do município de residência: 0.4%
+Municípios que mais 'exportam' casos (infecção fora da residência): {'São José do Rio Preto - SP': 862, 'São Paulo - SP': 509, 'Goiânia - GO': 293, 'São José dos Campos - SP': 276, 'Belo Horizonte - MG': 262, 'Campinas - SP': 253, 'Ribeirão Preto - SP': 222, 'Taubaté - SP': 209, 'Rio de Janeiro - RJ': 177, 'Sorocaba - SP': 157}
+Notificados fora do município de residência: 3.8% no Brasil; por UF: {'SE': 16.2, 'AL': 8.1, 'MA': 7.0, 'GO': 6.7, 'PB': 6.1, 'RJ': 4.9, 'ES': 4.8, 'PE': 4.8, 'MG': 3.6, 'SP': 3.4, 'RS': 3.1, 'RR': 3.0, 'RN': 3.0, 'MT': 2.4, 'PR': 2.0, 'CE': 2.0, 'AC': 1.9, 'TO': 1.7, 'DF': 1.6, 'SC': 1.5, 'AM': 1.5, 'PI': 1.4, 'RO': 1.3, 'AP': 1.3, 'PA': 1.3, 'MS': 0.9, 'BA': 0.8}
+
+Chikungunya – incidência média anual por UF (por 100 mil): {'CE': 134.9, 'RJ': 62.3, 'MT': 51.9, 'RR': 50.1, 'AL': 39.3, 'RN': 35.2, 'PB': 27.3, 'SE': 26.4, 'PI': 22.2, 'MA': 20.9}

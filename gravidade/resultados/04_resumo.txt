@@ -1,0 +1,8 @@
+Prevalência de internação no teste (2020): 3.06% | Brier de referência (prever sempre a prevalência): 0.0297
+Épocas: RN sem RB 18, RN + RB 14
+                     AUC-ROC  AUC-ROC IC inf  AUC-ROC IC sup  AUC-PR  limiar (validação)  sensibilidade  especificidade     VPP     VPN  Brier (bruto)  Brier (recalibrado)
+modelo                                                                                                                                                                     
+RB sozinha            0.6652          0.6596          0.6708  0.0665              0.0390         0.5535          0.6905  0.0535  0.9800         0.0299               0.0297
+Regressão logística   0.7032          0.6977          0.7087  0.0868              0.4741         0.6848          0.6128  0.0529  0.9840         0.2238               0.0291
+RN sem RB             0.7005          0.6950          0.7060  0.0884              0.5055         0.6126          0.6886  0.0585  0.9825         0.2120               0.0293
+RN + RB               0.7021          0.6966          0.7076  0.0876              0.5087         0.6461          0.6567  0.0561  0.9833         0.2304               0.0294

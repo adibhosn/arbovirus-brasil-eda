@@ -54,7 +54,7 @@ Gerados dois cenários:
 
 ### D5 — Valores faltantes / codificados
 * Sintomas e comorbidades (1 = sim, 2 = não): binarizados `1→1, 2→0`. No cenário binário não há "9" depois do filtro de D3. No multiclasse, 9→0 + flag.
-* Categóricas (`CS_SEXO`, `CS_RACA`, `CS_ESCOL_N`, `HOSPITALIZ`): "ignorado" mantido como **categoria própria** (one-hot) — informação de preenchimento pode ser relevante e não temos base para imputar raça/escolaridade.
+* Categóricas (`CS_SEXO`, `CS_ESCOL_N`, `HOSPITALIZ`): "ignorado" mantido como **categoria própria** (one-hot) — informação de preenchimento pode ser relevante e não temos base para imputar escolaridade. Raça/cor (`CS_RACA`) não é feature (D13).
 * `CS_GESTANT`: agrupada em `sim` (trimestres 1–4) / `nao` / `na` (não se aplica) / `ign`, porque os trimestres são raros (<0,3 % cada).
 * `CS_SEXO`: códigos raros (2 e 9, ~0,1 % juntos) foram **consolidados em `sexo_ign`** em vez de ficarem em colunas quase vazias ou serem removidos. O dataset foi recodificado pelos autores (0 / 1 / 2 / 9; 0 = 55 %, 1 = 44 %) e **não há dicionário confiável** no pacote que baixamos (`attributes.csv` não foi incluído). Tratado como nominal, sem atribuir M/F.
 * Numéricas: valores impossíveis viram NaN (idade fora de 0–110; `dias_sintoma_notif` fora de 0–30) e são **imputados pela mediana do treino** (idade 30; dias 2). Cria-se a coluna `n_imputados` (0–2 = quantos campos numéricos do registro foram imputados), que preserva a informação do faltante e funciona como indicador de qualidade do registro (taxa de Dengue 71 % nos registros com imputação vs 66 % nos demais). Proporção afetada é minúscula (<1 %).
@@ -90,12 +90,12 @@ Nenhuma coluna tem NaN relevante, mas "preenchida" ≠ "informativa". Fração d
 | `RESUL_*` (6 exames) | 0,05 % a 2,4 % | **excluídas** (D4) |
 | `CS_ESCOL_N` | 35,5 % (64 % ignorado/não se aplica; no cenário binário 54 % ignorado + 7,6 % N/A) | mantida, "ignorado" como categoria própria; **candidata a remoção no Fuzzy** |
 | `HOSPITALIZ` | 56 % (no binário, 29,7 % ignorado; Dengue = 60 % nesse grupo vs 68 % nos demais) | mantida como categoria |
-| `CS_RACA` | 66 % (binário: 27,8 % ignorado) | mantida como categoria |
+| `CS_RACA` | 66 % (binário: 27,8 % ignorado) | **excluída das features** (D13); usada só na análise exploratória |
 | `CS_GESTANT` | 89 % | agrupada (D5) |
 | 21 sintomas/comorbidades | 100 % **dentro do cenário binário** (nos demais cenários, 0 %) | filtro por ficha preenchida (D3) |
 | `idade`, `dias_sintoma_notif`, sexo, UF, data | ≈ 100 % (2,5 % de `dias_sintoma_notif` inválidos → imputados + flag) | — |
 
-Consequências: (i) o "ignorado" de `HOSPITALIZ`/`CS_RACA` carrega um sinal fraco sobre a qualidade da notificação — por isso é categoria e não imputação; (ii) `idade_ausente` (2 linhas), `sexo_2` (3.874) e `sexo_9` (26) eram quase constantes; em vez de removê-las, foram **consolidadas**: `sexo_2`+`sexo_9` → `sexo_ign`; `idade_ausente`+`dias_sintoma_notif_ausente` → `n_imputados`. Nenhuma informação foi descartada.
+Consequências: (i) o "ignorado" de `HOSPITALIZ` carrega um sinal fraco sobre a qualidade da notificação — por isso é categoria e não imputação; (ii) `idade_ausente` (2 linhas), `sexo_2` (3.874) e `sexo_9` (26) eram quase constantes; em vez de removê-las, foram **consolidadas**: `sexo_2`+`sexo_9` → `sexo_ign`; `idade_ausente`+`dias_sintoma_notif_ausente` → `n_imputados`. Nenhuma informação foi descartada.
 
 ### D12 — Diferença de grandezas / escala (verificado)
 **No dataset bruto o problema existe e é grande**: `ID_UNIDADE` vai a 9.999.999, `SEM_NOT` ≈ 202.000, `ID_MUNICIP` ≈ 600.000, `NU_IDADE_N` até 999, contra sintomas em 1–9 e flags 0/1. A razão entre o maior e o menor desvio-padrão é ~1,7×10⁸. Esses casos foram resolvidos assim:
@@ -103,7 +103,7 @@ Consequências: (i) o "ignorado" de `HOSPITALIZ`/`CS_RACA` carrega um sinal frac
 * IDs geográficos (`ID_UNIDADE`, `ID_MUNICIP`, …) e semanas epidemiológicas (`SEM_*`): **removidos** — são códigos, não quantidades; seu valor numérico não tem sentido ordinal (D4).
 * `NU_IDADE_N` (999): limpa e escalonada.
 * Sintomas com códigos 1/2/9: recodificados para 0/1 (a codificação original 1–9 faria "ignorado=9" parecer "9× mais sintoma").
-* Categóricas nominais (sexo, raça, escolaridade, hospitalização, região): one-hot, para que a rede/fuzzy não leiam "raça=4" como maior que "raça=1".
+* Categóricas nominais (sexo, gestação, escolaridade, hospitalização, região): one-hot, para que a rede/fuzzy não leiam "escolaridade=6" como maior que "escolaridade=1".
 
 **Nos arquivos processados** só existem 2 colunas contínuas fora de [0,1]: `idade` (0–99, dp 18,5) e `dias_sintoma_notif` (0–30, dp 3,9); `mes_sin/mes_cos` estão em [−1,1]; todo o resto é 0/1. Sem escala (`*_tree`) elas dominariam por magnitude — o que é irrelevante para RF, mas prejudicial para a Rede Neural e o Fuzzy; por isso existem `*_std` (média 0, dp 1) e `*_minmax` ([0,1], dp 0,19 e 0,13, comparáveis aos de uma flag 0/1 com prevalência de ~30 %).
 
@@ -111,14 +111,28 @@ Obs.: a razão max/min de desvio-padrão ainda aparece alta (≈ 1.000 em `std`)
 
 > Importante para os colegas: **use o arquivo certo para cada algoritmo** (D8). Se a Rede Neural ler `*_tree`, o problema de grandezas volta.
 
-## 3. Verificação de sanidade (baseline, 300 k linhas de treino, 100 k de teste)
+### D13 — Raça/cor fora das features; sexo e gestação mantidos
+Raça/cor (`CS_RACA`) **não entra como variável preditora** em nenhum cenário. Ela aparece só na análise exploratória e, no estudo de gravidade, na auditoria de equidade, como coluna separada que o modelo não vê. Com isso, o cenário binário passou de 58 para **52 features** e o multiclasse de 59 para **53**.
+
+Motivos (detalhados em [gravidade/relatorio.md](../gravidade/relatorio.md), seções 1 e 2):
+* **Marcador social, não causa biológica:** o excesso bruto de internação de pardos e indígenas desaparece ou se inverte quando se ajusta por UF e ano.
+* **Registro de baixa qualidade e desigual:** 34% de "ignorado", que depende sobretudo da unidade notificadora.
+* **Risco de reproduzir desigualdades de acesso.**
+* **Recomendações da literatura** sobre raça em modelos clínicos.
+* **Dado sensível pela LGPD** (art. 5º, II).
+
+Sexo e gestação continuam: gestantes internam o dobro, e sexo é variável usual em modelos de predição clínica.
+
+Efeito no baseline (seção 3): a AUC do Random Forest binário passou de 0,733 para 0,728. **Modelos treinados com as colunas `raca_*` precisam ser retreinados.**
+
+## 3. Verificação de sanidade (baseline sem raça/cor, 300 k linhas de treino, 100 k de teste)
 
 | Cenário | Modelo | Bal. Acc | F1-macro | AUC |
 |---|---|---|---|---|
-| binario | Reg. logística | 0,636 | 0,621 | 0,688 |
-| binario | Random Forest | 0,670 | 0,656 | 0,733 |
-| multiclasse | Reg. logística | 0,658 | 0,482 | 0,747 |
-| multiclasse | Random Forest | 0,680 | 0,505 | 0,766 |
+| binario | Reg. logística | 0,635 | 0,620 | 0,684 |
+| binario | Random Forest | 0,666 | 0,653 | 0,728 |
+| multiclasse | Reg. logística | 0,653 | 0,474 | 0,743 |
+| multiclasse | Random Forest | 0,674 | 0,499 | 0,764 |
 
 Interpretação: o problema binário é **intrinsecamente difícil** com esses dados (sintomas pouco discriminativos), e é isso que se espera; resultados próximos de 0,95+ indicariam vazamento. Isso é um piso de referência, não o resultado final.
 

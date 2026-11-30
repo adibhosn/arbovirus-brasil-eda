@@ -51,3 +51,34 @@ X, y = tr.drop(columns="y"), tr["y"]
 | Fuzzy | `*_minmax.parquet` |
 
 Decisões e justificativas: [docs/DECISOES.md](docs/DECISOES.md). Resumo numérico: `data/processed/<cenario>/resumo.json`.
+
+## Gravidade da dengue: Rede Bayesiana → Rede Neural (`gravidade/`)
+
+Modelo de risco de internação entre casos confirmados de dengue, com raça/cor fora das features e auditoria de equidade. Depois de gerar `data/raw.parquet` (passo 00 acima):
+
+```bash
+cd gravidade
+../.venv/bin/python 01_eda.py                 # EDA de sexo, gestação e raça/cor
+../.venv/bin/python 02_preprocessamento.py    # divisão temporal (teste = 2020) e discretização
+../.venv/bin/python 03_rede_bayesiana.py      # estrutura (HillClimb + BIC) e probabilidades OOF
+../.venv/bin/python 04_rede_neural.py         # RN + RB e linhas de base
+../.venv/bin/python 05_avaliacao_equidade.py  # métricas por raça/cor e sexo
+```
+
+Resultados e justificativas: [gravidade/relatorio.md](gravidade/relatorio.md).
+
+## Dengue por localidade (`localidade/`)
+
+Incidência por UF e município (com a população estimada do IBGE), positividade, sazonalidade, curvas epidêmicas e local de infecção. Requer `data/raw.parquet` e os arquivos do IBGE em `data/externo/ibge/` (população: SIDRA, tabela 6579; malhas: API de malhas v3), que ficam fora do Git:
+
+```bash
+mkdir -p data/externo/ibge && cd data/externo/ibge
+curl -o pop_municipios.json "https://apisidra.ibge.gov.br/values/t/6579/n6/all/v/9324/p/2013,2014,2015,2016,2017,2018,2019,2020"
+curl -o malha_municipios.geojson "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=municipio"
+curl -o malha_uf.geojson "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=UF"
+cd ../../../localidade && ../.venv/bin/python 01_eda_localidade.py
+```
+
+Resultados: [localidade/relatorio_localidade.md](localidade/relatorio_localidade.md).
+
+> Raça/cor não é variável de nenhum modelo; aparece só nas análises exploratórias (ver `docs/DECISOES.md`, D13).

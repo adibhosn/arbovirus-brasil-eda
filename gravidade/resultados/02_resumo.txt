@@ -1,0 +1,6 @@
+População do modelo: 1,535,376 casos (internação: 3.64%)
+Features (28): ['sexo', 'gestacao', 'faixa_etaria', 'escolaridade', 'regiao', 'trimestre', 'dias_sintoma', 'FEBRE', 'MIALGIA', 'CEFALEIA', 'EXANTEMA', 'VOMITO', 'NAUSEA', 'DOR_COSTAS', 'CONJUNTVIT', 'ARTRITE', 'ARTRALGIA', 'PETEQUIA_N', 'LEUCOPENIA', 'LACO', 'DOR_RETRO', 'DIABETES', 'HEMATOLOG', 'HEPATOPAT', 'RENAL', 'HIPERTENSA', 'ACIDO_PEPT', 'AUTO_IMUNE']
+treino: 994,398 registros, internação 3.82%, anos [np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]
+validacao: 175,482 registros, internação 3.82%, anos [np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]
+teste: 365,496 registros, internação 3.06%, anos [np.int64(2020)]
+Categorias por feature: {"sexo": ["Feminino", "Ignorado", "Masculino"], "gestacao": ["Ignorado", "Não", "Não se aplica", "Sim"], "faixa_etaria": ["10-19", "2-9", "20-39", "40-59", "60-79", "80+", "<2", "Ignorado"], "escolaridade": ["Até fund. incompleto", "Fund. completo", "Ignorado", "Médio completo ou mais", "Não se aplica"], "regiao": ["CO", "N", "NE", "S", "SE"], "trimestre": ["T1", "T2", "T3", "T4"], "dias_sintoma": ["0-1", "2-3", "4-6", "7+", "Ignorado"], "FEBRE": ["nao", "sim"]}

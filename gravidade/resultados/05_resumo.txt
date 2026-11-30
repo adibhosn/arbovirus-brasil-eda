@@ -1,0 +1,17 @@
+
+=== Por raca (modelo RN + RB, limiar 0.509) ===
+               n internações prevalência_%   AUC AUC_inf AUC_sup sensibilidade taxa_falso_negativo   VPP prevista_média_% observada_% razão_O/E  AUC regressão logística               alerta  IC_largo
+Branca    181972        5290         2.907 0.691   0.683   0.699         0.600               0.400 0.055            3.996       2.907     0.728                    0.691                          False
+Preta      14929         383         2.565 0.683   0.653   0.713         0.601               0.399 0.044            4.270       2.565     0.601                    0.692                          False
+Parda     118791        4243         3.572 0.702   0.693   0.711         0.709               0.291 0.060            4.874       3.572     0.733                    0.706                          False
+Amarela     3039         104         3.422 0.770   0.716   0.824         0.769               0.231 0.068            4.647       3.422     0.736                    0.771  n pequeno, IC largo      True
+Indígena     900          68         7.556 0.715   0.645   0.786         0.735               0.265 0.116            5.503       7.556     1.373                    0.737  n pequeno, IC largo      True
+Ignorado   45865        1101         2.401 0.724   0.707   0.742         0.622               0.378 0.051            3.816       2.401     0.629                    0.720                          False
+Todos     365496       11189         3.061 0.702   0.697   0.708         0.646               0.354 0.056            4.279       3.061     0.715                    0.703                          False
+
+=== Por sexo (modelo RN + RB, limiar 0.509) ===
+                n internações prevalência_%   AUC AUC_inf AUC_sup sensibilidade taxa_falso_negativo   VPP prevista_média_% observada_% razão_O/E  AUC regressão logística               alerta  IC_largo
+Feminino   202053        6091         3.015 0.693   0.686   0.701         0.647               0.353 0.054            4.293       3.015     0.702                    0.695                          False
+Masculino  163117        5092         3.122 0.713   0.705   0.721         0.646               0.354 0.059            4.264       3.122     0.732                    0.713                          False
+Ignorado      326           6         1.840 0.680   0.441   0.919         0.333               0.667 0.032            2.948       1.840     0.624                    0.699  n pequeno, IC largo      True
+Todos      365496       11189         3.061 0.702   0.697   0.708         0.646               0.354 0.056            4.279       3.061     0.715                    0.703                          False
